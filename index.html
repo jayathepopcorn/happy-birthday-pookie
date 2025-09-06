@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      height: 100vh;
+      overflow: hidden;
+    }
+    h1 {
+      margin-top: 20px;
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 2px 2px 5px #000;
+      animation: bounce 2s infinite;
+      position: relative;
+      z-index: 10;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    #cake {
+      width: 250px;
+      margin: 20px auto;
+      transition: transform 0.5s ease-in-out;
+      position: relative;
+      z-index: 10;
+    }
+    #cutBtn {
+      padding: 12px 20px;
+      font-size: 1.2em;
+      background: #ff4081;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+      position: relative;
+      z-index: 10;
+    }
+    #cutBtn:hover {
+      background: #e91e63;
+      transform: scale(1.1);
+    }
+    #message {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.3em;
+      color: #fff;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      background: rgba(0,0,0,0.4);
+      padding: 20px;
+      border-radius: 15px;
+      position: relative;
+      z-index: 10;
+    }
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      font-size: 3em;
+      animation: floatUp 10s linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Happy Birthday, [Friend's Name]! 🎉</h1>
+
+  <!-- Birthday Cake -->
+  <img id="cake" src="https://i.ibb.co/1QhKf5S/birthday-cake.png" alt="Birthday Cake">
+
+  <!-- Cut Cake Button -->
+  <button id="cutBtn">Cut the Cake 🎂</button>
+
+  <!-- Hidden Surprise Message -->
+  <div id="message">
+    Dear [Friend's Name],<br><br>
+    Wishing you the happiest of birthdays! 🎉  
+    May your life be filled with endless laughter, adventures, and sweet memories.  
+    Today is all about celebrating YOU — the amazing, kind, and wonderful person you are.  
+    May all your dreams come true and your heart stay as pure as ever.  
+    Enjoy every bite of cake, every smile, and every moment of this special day.  
+    Here’s to many more years of happiness and success. 🥳💖  
+  </div>
+
+  <!-- Confetti Background -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Music -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Balloons (will be generated with JS) -->
+  <div id="balloons"></div>
+
+  <script>
+    // 🎂 Cake Cutting
+    const cake = document.getElementById("cake");
+    const btn = document.getElementById("cutBtn");
+    const msg = document.getElementById("message");
+
+    btn.addEventListener("click", () => {
+      cake.style.transform = "scale(0.8) rotate(-10deg)";
+      btn.style.display = "none";
+      msg.style.display = "block";
+      alert("🎉 The cake has been cut! Enjoy the party! 🎂");
+    });
+
+    // 🎉 Confetti Animation
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confetti = [];
+    for (let i = 0; i < 200; i++) {
+      confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 10,
+        color: `hsl(${Math.random() * 360}, 100%, 50%)`
+      });
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach(c => {
+        ctx.beginPath();
+        ctx.fillStyle = c.color;
+        ctx.arc(c.x, c.y, c.r, 0, 2 * Math.PI);
+        ctx.fill();
+      });
+      updateConfetti();
+      requestAnimationFrame(drawConfetti);
+    }
+
+    function updateConfetti() {
+      confetti.forEach(c => {
+        c.y += Math.random() + 1;
+        c.x += Math.sin(c.d);
+        if (c.y > canvas.height) {
+          c.x = Math.random() * canvas.width;
+          c.y = -10;
+        }
+      });
+    }
+
+    drawConfetti();
+
+    // 🎈 Balloons Floating
+    const balloonContainer = document.getElementById("balloons");
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * window.innerWidth + "px";
+      balloon.style.animationDuration = (Math.random() * 5 + 5) + "s";
+      balloon.innerHTML = "🎈";
+      balloonContainer.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 10000);
+    }
+    setInterval(createBalloon, 1000);
+  </script>
+</body>
+</html>
